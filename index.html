@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pnam1609 — Lightweight, Privacy-First Developer Tools &amp; VS Code Extensions</title>
+  <meta
+    name="description"
+    content="Independent open-source software by pnam1609 — creator of AG Account Switcher for VS Code and Antigravity IDE, engineered with native Rust cores, zero telemetry, and strict security."
+  />
+  <meta name="author" content="pnam1609" />
+  <meta name="theme-color" content="#16171b" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
+  <link rel="canonical" href="https://pnam1609.dev/" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+  <!-- Open Graph & Social Cards -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pnam1609.dev/" />
+  <meta property="og:site_name" content="pnam1609.dev" />
+  <meta property="og:title" content="pnam1609 — Developer Tools &amp; VS Code Extensions" />
+  <meta
+    property="og:description"
+    content="Creator of AG Account Switcher — zero-interrupt multi-account switcher, proactive auto-switch, and Activity &amp; Cost Explorer for VS Code &amp; Antigravity IDE."
+  />
+  <meta property="og:image" content="https://pnam1609.dev/assets/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="pnam1609 — Developer Tools &amp; VS Code Extensions" />
+  <meta
+    name="twitter:description"
+    content="Lightweight, privacy-first open-source developer tools and VS Code extensions powered by native Rust sidecars."
+  />
+  <meta name="twitter:image" content="https://pnam1609.dev/assets/og-preview.png" />
+
+  <!-- Product Typography (Inter + JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+  />
+
+  <script src="./theme-init.js"></script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="./" aria-label="pnam1609.dev home">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="brand-name">pnam1609.dev</span>
+      </a>
+
+      <nav class="nav-right" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#extensions">Extensions</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#security">Security</a></li>
+          <li>
+            <a
+              href="https://github.com/pnam1609"
+              target="_blank"
+              rel="noopener noreferrer"
+            >GitHub</a>
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <button
+            id="themeToggle"
+            class="icon-toggle-btn"
+            type="button"
+            aria-label="Switch to light theme"
+            aria-pressed="false"
+            title="Switch color theme"
+          >
+            <!-- Sun icon (shown in Dark mode) -->
+            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <!-- Moon icon (shown in Light mode) -->
+            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <a
+            class="btn btn-secondary btn-compact"
+            href="https://marketplace.visualstudio.com/publishers/pnam1609"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Marketplace</span>
+            <svg class="ico-ext" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-stack">
+    <!-- Section 01: Publisher Hero -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="eyebrow-pill">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>PUBLISHER · pnam1609 · OPEN SOURCE (MIT)</span>
+      </div>
+
+      <h1 id="hero-heading" class="hero-title">
+        Lightweight, privacy-first<br class="desktop-br" />
+        developer tools &amp; VS Code extensions.
+      </h1>
+
+      <p class="hero-subtitle">
+        Independent open-source software by <strong>pnam1609</strong> — built with lean native Rust
+        cores, zero telemetry, and native VS Code theme &amp; accessibility parity.
+      </p>
+
+      <div class="hero-actions">
+        <a
+          class="btn btn-primary"
+          href="https://marketplace.visualstudio.com/items?itemName=pnam1609.ag-account-switcher"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Install AG Account Switcher</span>
+          <svg class="ico-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </a>
+
+        <a
+          class="btn btn-secondary"
+          href="https://github.com/pnam1609"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>GitHub @pnam1609</span>
+          <svg class="ico-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </a>
+
+        <a
+          class="btn btn-subtle"
+          href="https://open-vsx.org/extension/pnam1609/ag-account-switcher"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Open VSX Registry</span>
+          <svg class="ico-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 02: Featured Extension Showcase -->
+    <section id="extensions" class="section-block" aria-labelledby="featured-heading">
+      <div class="section-label-row">
+        <span class="section-eyebrow">FEATURED EXTENSION</span>
+        <span class="section-meta-mono">pnam1609.ag-account-switcher · v1.0.0</span>
+      </div>
+
+      <article id="features" class="featured-card">
+        <!-- Left Details Column -->
+        <div class="featured-details">
+          <div class="ext-identity">
+            <img
+              class="ext-logo"
+              src="./assets/ag-logo.png"
+              alt="AG Account Switcher Logo"
+              width="48"
+              height="48"
+            />
+            <div class="ext-title-col">
+              <h2 id="featured-heading" class="ext-title">AG Account Switcher</h2>
+              <p class="ext-tagline">Auto-Switch for Antigravity · VS Code &amp; AG IDE</p>
+            </div>
+          </div>
+
+          <div class="meta-pills" aria-label="Extension highlights">
+            <span class="mono-pill pill-green">v1.0.0</span>
+            <span class="mono-pill pill-blue">MIT License</span>
+            <span class="mono-pill pill-purple">Rust Sidecar</span>
+            <span class="mono-pill">0 Telemetry</span>
+          </div>
+
+          <p class="ext-description">
+            Switch accounts across open VS Code &amp; Antigravity IDE windows without closing
+            editors, interrupting terminals, or dropping in-progress AI chat turns.
+          </p>
+
+          <ul class="cap-list">
+            <li class="cap-item">
+              <span class="cap-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 3l4 4-4 4"></path>
+                  <path d="M20 7H4"></path>
+                  <path d="M8 21l-4-4 4-4"></path>
+                  <path d="M4 17h16"></path>
+                </svg>
+              </span>
+              <div class="cap-copy">
+                <h3 class="cap-title">Per-Window Adaptive Switch</h3>
+                <p class="cap-desc">
+                  Idle windows switch silently in &lt; 300ms (0 restarts); active AI threads
+                  hot-reconnect in 1–2s and auto-resume.
+                </p>
+              </div>
+            </li>
+
+            <li class="cap-item">
+              <span class="cap-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <polyline points="1 20 1 14 7 14"></polyline>
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                </svg>
+              </span>
+              <div class="cap-copy">
+                <h3 class="cap-title">Proactive Auto-Switch + WSL Parity</h3>
+                <p class="cap-desc">
+                  Rotates automatically on low 5h quota with fail-closed agy CLI guard and atomic
+                  Host/WSL credential sync.
+                </p>
+              </div>
+            </li>
+
+            <li class="cap-item">
+              <span class="cap-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="7.5" cy="15.5" r="5.5"></circle>
+                  <path d="m21 2-9.6 9.6"></path>
+                  <path d="m15.5 7.5 3 3L22 7l-3-3"></path>
+                </svg>
+              </span>
+              <div class="cap-copy">
+                <h3 class="cap-title">HKDF-AEAD Vault &amp; 1-Click Copy Token</h3>
+                <p class="cap-desc">
+                  AES-256-GCM + OS Keyring isolation with zero secrets in argv, logs, IPC envelopes,
+                  or webviews.
+                </p>
+              </div>
+            </li>
+
+            <li class="cap-item">
+              <span class="cap-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-30 12 12)"></ellipse>
+                  <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(30 12 12)"></ellipse>
+                </svg>
+              </span>
+              <div class="cap-copy">
+                <h3 class="cap-title">Activity &amp; Cost Explorer</h3>
+                <p class="cap-desc">
+                  Inspect 24h / 7d / 30d token volume, cache hit ratio, daily rhythm, and estimated
+                  model spend locally.
+                </p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="featured-actions">
+            <a
+              class="btn btn-primary"
+              href="https://marketplace.visualstudio.com/items?itemName=pnam1609.ag-account-switcher"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>VS Code Marketplace</span>
+              <svg class="ico-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+
+            <a
+              class="btn btn-secondary"
+              href="https://open-vsx.org/extension/pnam1609/ag-account-switcher"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Open VSX</span>
+              <svg class="ico-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+
+            <a
+              class="btn btn-subtle"
+              href="https://github.com/pnam1609/ag-account-switcher"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Source</span>
+              <svg class="ico-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Live Vector UI Preview Stage (Matches Figma 2-Tab Sidebar 1:1, Dark & Light) -->
+        <div class="preview-stage" aria-label="Interactive AG Account Switcher 2-Tab UI Preview">
+          <div class="stage-top-bar">
+            <div class="mobile-preview-tabs" role="tablist" aria-label="Preview view switcher">
+              <button
+                type="button"
+                class="mobile-preview-tab is-active"
+                role="tab"
+                aria-selected="true"
+                data-preview-tab="accounts"
+              >Accounts</button>
+              <button
+                type="button"
+                class="mobile-preview-tab"
+                role="tab"
+                aria-selected="false"
+                data-preview-tab="activity"
+              >Activity</button>
+            </div>
+            <span class="stage-caption">2-Tab Minimal UI · Accounts &amp; Activity</span>
+          </div>
+
+          <div class="stage-panels">
+            <!-- Mockup Panel 1: Accounts Tab -->
+            <div class="ui-panel is-mobile-active" data-preview-panel="accounts">
+              <div class="ui-chrome-bar">
+                <span class="ui-chrome-title">AG ACCOUNT SWITCHER</span>
+                <span class="ui-chrome-icons" aria-hidden="true">
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m20 4-9 9m4.5-4.5 2.5 2.5"/></svg>
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+                </span>
+              </div>
+
+              <div class="ui-seg-tabs" aria-hidden="true">
+                <span class="ui-seg-tab is-active">Accounts</span>
+                <span class="ui-seg-tab">Activity</span>
+              </div>
+
+              <div class="ui-pod">
+                <div class="ui-pod-left">
+                  <span class="ui-toggle" aria-hidden="true"><span class="ui-toggle-knob"></span></span>
+                  <span class="ui-pod-label">Auto-Switch</span>
+                </div>
+                <div class="ui-pod-chips">
+                  <span class="ui-chip">≤ 5% ▾</span>
+                  <span class="ui-chip">Any ▾</span>
+                </div>
+              </div>
+
+              <!-- Active Hero Account Card -->
+              <div class="ui-hero-card">
+                <div class="ui-hero-top">
+                  <div class="ui-hero-id">
+                    <span class="ui-dot-green" aria-hidden="true"></span>
+                    <span class="ui-email">alice@studio.dev</span>
+                    <span class="ui-tier ui-tier-ultra">Ultra</span>
+                  </div>
+                  <div class="ui-hero-right">
+                    <span class="ui-credits">500 credits</span>
+                    <span class="ui-key-box" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m20 4-9 9m4.5-4.5 2.5 2.5"/></svg></span>
+                  </div>
+                </div>
+
+                <div class="ui-divider"></div>
+
+                <div class="ui-pool-group">
+                  <div class="ui-pool-name">Gemini</div>
+                  <div class="ui-meter-row">
+                    <span class="ui-m-win">5h</span>
+                    <span class="ui-track"><span class="ui-fill fill-gem-5h w-83"></span></span>
+                    <span class="ui-m-pct">83%</span>
+                    <span class="ui-m-time">3h 54m</span>
+                  </div>
+                  <div class="ui-meter-row">
+                    <span class="ui-m-win">7d</span>
+                    <span class="ui-track track-thin"><span class="ui-fill fill-gem-7d w-49"></span></span>
+                    <span class="ui-m-pct muted">49%</span>
+                    <span class="ui-m-time">4d 18h</span>
+                  </div>
+                </div>
+
+                <div class="ui-pool-group">
+                  <div class="ui-pool-name">Claude</div>
+                  <div class="ui-meter-row">
+                    <span class="ui-m-win">5h</span>
+                    <span class="ui-track"><span class="ui-fill fill-cl-5h w-100"></span></span>
+                    <span class="ui-m-pct">100%</span>
+                    <span class="ui-m-time">—</span>
+                  </div>
+                  <div class="ui-meter-row">
+                    <span class="ui-m-win">7d</span>
+                    <span class="ui-track track-thin"><span class="ui-fill fill-cl-7d w-76"></span></span>
+                    <span class="ui-m-pct muted">76%</span>
+                    <span class="ui-m-time">5d 06h</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Standby Accounts List -->
+              <div class="ui-standby-hdr">STANDBY · 3</div>
+
+              <div class="ui-standby-card">
+                <div class="ui-standby-top">
+                  <div class="ui-hero-id">
+                    <span class="ui-chev">⌄</span>
+                    <span class="ui-email">bob@studio.dev</span>
+                  </div>
+                  <div class="ui-standby-right">
+                    <span class="ui-tier ui-tier-pro">Pro</span>
+                    <span class="ui-key-box" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m20 4-9 9m4.5-4.5 2.5 2.5"/></svg></span>
+                    <span class="ui-key-box" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 3l4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></svg></span>
+                  </div>
+                </div>
+                <div class="ui-pool-group compact">
+                  <div class="ui-pool-name">Gemini</div>
+                  <div class="ui-meter-row">
+                    <span class="ui-m-win">5h</span>
+                    <span class="ui-track"><span class="ui-fill fill-gem-5h w-100"></span></span>
+                    <span class="ui-m-pct">100%</span>
+                    <span class="ui-m-time">—</span>
+                  </div>
+                  <div class="ui-meter-row">
+                    <span class="ui-m-win">7d</span>
+                    <span class="ui-track track-thin"><span class="ui-fill fill-gem-7d w-92"></span></span>
+                    <span class="ui-m-pct muted">92%</span>
+                    <span class="ui-m-time">5d 02h</span>
+                  </div>
+                </div>
+                <div class="ui-pool-group compact">
+                  <div class="ui-pool-name">Claude</div>
+                  <div class="ui-meter-row">
+                    <span class="ui-m-win">5h</span>
+                    <span class="ui-track"><span class="ui-fill fill-cl-5h w-88"></span></span>
+                    <span class="ui-m-pct">88%</span>
+                    <span class="ui-m-time">3h 12m</span>
+                  </div>
+                  <div class="ui-meter-row">
+                    <span class="ui-m-win">7d</span>
+                    <span class="ui-track track-thin"><span class="ui-fill fill-cl-7d w-74"></span></span>
+                    <span class="ui-m-pct muted">74%</span>
+                    <span class="ui-m-time">4d 09h</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ui-standby-card">
+                <div class="ui-standby-top">
+                  <div class="ui-hero-id">
+                    <span class="ui-chev">›</span>
+                    <span class="ui-warn-ico" aria-hidden="true">▲</span>
+                    <span class="ui-email">team@company.io</span>
+                  </div>
+                  <div class="ui-standby-right">
+                    <span class="ui-tier ui-tier-plus">Plus</span>
+                    <span class="ui-key-box" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m20 4-9 9m4.5-4.5 2.5 2.5"/></svg></span>
+                    <span class="ui-key-box" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 3l4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></svg></span>
+                  </div>
+                </div>
+                <div class="ui-meter-row">
+                  <span class="ui-m-win">5h</span>
+                  <span class="ui-track"><span class="ui-fill fill-warn w-15"></span></span>
+                  <span class="ui-m-pct warn">15%</span>
+                  <span class="ui-m-time">42m</span>
+                </div>
+              </div>
+
+              <div class="ui-standby-card is-danger">
+                <div class="ui-standby-top">
+                  <div class="ui-hero-id">
+                    <span class="ui-err-ico" aria-hidden="true">!</span>
+                    <span class="ui-email">guest@example.org</span>
+                  </div>
+                  <div class="ui-standby-right">
+                    <span class="ui-tier ui-tier-free">Free</span>
+                    <span class="ui-verify-pill">Verify</span>
+                  </div>
+                </div>
+                <div class="ui-err-note">Session expired · Re-authentication required</div>
+              </div>
+
+              <div class="ui-footer-bar">
+                <span>Updated 12s ago</span>
+                <span>Auto-refresh · 1m</span>
+              </div>
+            </div>
+
+            <!-- Mockup Panel 2: Activity Tab -->
+            <div class="ui-panel ui-panel-activity" data-preview-panel="activity">
+              <div class="ui-chrome-bar">
+                <span class="ui-chrome-title">AG ACCOUNT SWITCHER</span>
+                <span class="ui-chrome-icons" aria-hidden="true">
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m20 4-9 9m4.5-4.5 2.5 2.5"/></svg>
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+                </span>
+              </div>
+
+              <div class="ui-seg-tabs" aria-hidden="true">
+                <span class="ui-seg-tab">Accounts</span>
+                <span class="ui-seg-tab is-active">Activity</span>
+              </div>
+
+              <div class="ui-range-row">
+                <div class="ui-range-chips">
+                  <span>24h</span>
+                  <span class="is-active">7d</span>
+                  <span>30d</span>
+                  <span>All</span>
+                </div>
+                <span class="ui-range-date">Dec 24 – 30</span>
+              </div>
+
+              <div class="ui-kpi-grid">
+                <div class="ui-kpi">
+                  <div class="ui-kpi-lbl">Total Tokens</div>
+                  <div class="ui-kpi-val">14.8M</div>
+                  <div class="ui-kpi-sub">9.2M cache · 5.6M io</div>
+                </div>
+                <div class="ui-kpi">
+                  <div class="ui-kpi-lbl">Est. Cost</div>
+                  <div class="ui-kpi-val">$18.42</div>
+                  <div class="ui-kpi-sub positive">$41.10 cache saved</div>
+                </div>
+                <div class="ui-kpi">
+                  <div class="ui-kpi-lbl">Cache Hit</div>
+                  <div class="ui-kpi-val">86.4%</div>
+                  <div class="ui-kpi-sub positive">Optimal reuse</div>
+                </div>
+                <div class="ui-kpi">
+                  <div class="ui-kpi-lbl">API Turns</div>
+                  <div class="ui-kpi-val">412</div>
+                  <div class="ui-kpi-sub">18 active threads</div>
+                </div>
+              </div>
+
+              <div class="ui-chart-box">
+                <div class="ui-chart-hdr">
+                  <span class="ui-chart-title">Daily Volume</span>
+                  <span class="ui-chart-meta">Peak 3.1M</span>
+                </div>
+                <div class="ui-bars" aria-hidden="true">
+                  <div class="ui-bar-col"><span class="ui-bar-well"><span class="ui-bar-fill bh-42"></span></span><span>M</span></div>
+                  <div class="ui-bar-col"><span class="ui-bar-well"><span class="ui-bar-fill bh-58"></span></span><span>T</span></div>
+                  <div class="ui-bar-col"><span class="ui-bar-well"><span class="ui-bar-fill bh-46"></span></span><span>W</span></div>
+                  <div class="ui-bar-col"><span class="ui-bar-well"><span class="ui-bar-fill bh-76"></span></span><span>T</span></div>
+                  <div class="ui-bar-col"><span class="ui-bar-well"><span class="ui-bar-fill bh-68"></span></span><span>F</span></div>
+                  <div class="ui-bar-col"><span class="ui-bar-well"><span class="ui-bar-fill bh-34"></span></span><span>S</span></div>
+                  <div class="ui-bar-col is-cur"><span class="ui-bar-well"><span class="ui-bar-fill is-cur bh-92"></span></span><span>S</span></div>
+                </div>
+              </div>
+
+              <div class="ui-chart-box">
+                <div class="ui-chart-hdr">
+                  <span class="ui-chart-title">Model Families</span>
+                </div>
+                <div class="ui-model-row">
+                  <div class="ui-model-top"><span>Gemini 2.5 / 3 Pro</span><span class="muted">9.5M · 64%</span></div>
+                  <span class="ui-track"><span class="ui-fill fill-gem-5h w-64"></span></span>
+                </div>
+                <div class="ui-model-row">
+                  <div class="ui-model-top"><span>Claude Sonnet / Opus</span><span class="muted">5.3M · 36%</span></div>
+                  <span class="ui-track"><span class="ui-fill fill-cl-5h w-36"></span></span>
+                </div>
+              </div>
+
+              <div class="ui-explorer-cta">Open Activity &amp; Cost Explorer ↗</div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 03: Security & Transparency -->
+    <section id="security" class="section-block" aria-labelledby="security-heading">
+      <div class="section-intro">
+        <span class="section-eyebrow">SECURITY &amp; TRANSPARENCY</span>
+        <h2 id="security-heading" class="section-title">
+          Built for trust. Verifiable down to every byte.
+        </h2>
+      </div>
+
+      <div class="trust-grid">
+        <article class="trust-card">
+          <span class="trust-badge badge-blue">MIT OPEN SOURCE</span>
+          <h3 class="trust-title">100% Open Source &amp; Reproducible</h3>
+          <p class="trust-desc">
+            Complete Rust core &amp; TypeScript extension source is public on GitHub. All 6 platform
+            VSIXs are compiled by GitHub Actions with verifiable <code>SHA256SUMS.txt</code>.
+          </p>
+        </article>
+
+        <article class="trust-card">
+          <span class="trust-badge badge-green">ZERO TELEMETRY</span>
+          <h3 class="trust-title">Local-First Privacy Architecture</h3>
+          <p class="trust-desc">
+            No analytics, no tracking beacons, no third-party proxy servers. Quota telemetry, vault
+            storage, and activity indexing run strictly on your local machine.
+          </p>
+        </article>
+
+        <article class="trust-card">
+          <span class="trust-badge badge-purple">HKDF + AES-256-GCM</span>
+          <h3 class="trust-title">Encrypted Vault &amp; Strict CSP</h3>
+          <p class="trust-desc">
+            OAuth grants stay sealed with profile-bound AAD in <code>~/.antigravity-switcher/</code>
+            and native OS Keyrings. Webviews enforce cryptographic nonce CSP with zero
+            <code>unsafe-inline</code>.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 04: Cross-Platform Native Rust Sidecar Strip -->
+    <section class="platform-card" aria-labelledby="platform-heading">
+      <div class="platform-copy">
+        <h2 id="platform-heading" class="platform-title">
+          Native Rust Sidecar · 6 Prebuilt Platform Targets
+        </h2>
+        <p class="platform-sub">
+          Zero native <code>.node</code> addons · Bundled <code>rusqlite</code> &amp;
+          <code>rustls-tls</code> · Universal <code>.vsix</code> available on GitHub Releases
+        </p>
+      </div>
+
+      <div class="platform-pills" aria-label="Supported targets">
+        <span class="mono-pill">win32-x64</span>
+        <span class="mono-pill">win32-arm64</span>
+        <span class="mono-pill">darwin-arm64</span>
+        <span class="mono-pill">darwin-x64</span>
+        <span class="mono-pill">linux-x64</span>
+        <span class="mono-pill">linux-arm64</span>
+        <a
+          class="mono-pill pill-blue pill-link"
+          href="https://github.com/pnam1609/ag-account-switcher/releases/latest"
+          target="_blank"
+          rel="noopener noreferrer"
+        >universal (.vsix) ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Section 05: Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <span class="footer-copy">© 2026 pnam1609 · https://pnam1609.dev</span>
+        <ul class="footer-links">
+          <li>
+            <a href="https://github.com/pnam1609" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li>
+            <a
+              href="https://marketplace.visualstudio.com/publishers/pnam1609"
+              target="_blank"
+              rel="noopener noreferrer"
+            >VS Code Marketplace</a>
+          </li>
+          <li>
+            <a
+              href="https://open-vsx.org/extension/pnam1609/ag-account-switcher"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Open VSX</a>
+          </li>
+          <li>
+            <a
+              href="https://github.com/pnam1609/ag-account-switcher/blob/main/SECURITY.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Security Policy</a>
+          </li>
+          <li>
+            <a
+              href="https://github.com/pnam1609/ag-account-switcher/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Report Issue</a>
+          </li>
+        </ul>
+      </div>
+      <p class="footer-disclaimer">
+        Independent open-source software by pnam1609. Not affiliated with, sponsored, or endorsed by
+        Google or Microsoft.
+      </p>
+    </div>
+  </footer>
+
+  <script src="./main.js" defer></script>
+</body>
+</html>
