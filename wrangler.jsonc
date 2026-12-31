@@ -1,0 +1,19 @@
+{
+  "name": "pnam1609-dev",
+  "compatibility_date": "2026-12-30",
+  "workers_dev": true,
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    {
+      "pattern": "pnam1609.dev",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.pnam1609.dev",
+      "custom_domain": true
+    }
+  ]
+}

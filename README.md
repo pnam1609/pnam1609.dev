@@ -18,15 +18,15 @@ npx --yes serve .
 python -m http.server 8080
 ```
 
-## Deploy to Cloudflare Pages (Free Forever)
+## Deploy to Cloudflare Workers (Static Assets · Free Forever)
 
-1. Push this repository to `https://github.com/pnam1609/pnam1609.dev`.
-2. Open **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**.
-3. Select `pnam1609/pnam1609.dev` and configure:
-   - **Framework preset:** `None`
-   - **Build command:** *(leave empty)*
-   - **Build output directory:** `/`
-4. Under **Custom domains**, add **`pnam1609.dev`** (Cloudflare automatically provisions DNS & HTTPS SSL).
+Configured via [`wrangler.jsonc`](./wrangler.jsonc) with automatic custom domain routing (`pnam1609.dev` & `www.pnam1609.dev`) and `.assetsignore`:
+
+```bash
+npx --yes wrangler deploy
+```
+
+You can also connect `pnam1609/pnam1609.dev` in **Cloudflare Dashboard → Workers & Pages → `pnam1609-dev` → Settings → Build** for automatic deploys on every push to `main`.
 
 ## License
 
