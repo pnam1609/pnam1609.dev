@@ -6,7 +6,7 @@
   <title>pnam1609 — Lightweight, Privacy-First Developer Tools &amp; VS Code Extensions</title>
   <meta
     name="description"
-    content="Independent open-source software by pnam1609 — creator of AG Account Switcher for VS Code and Antigravity IDE, engineered with native Rust cores, zero telemetry, and strict security."
+    content="Switch Antigravity accounts mid-chat without breaking active AI threads or closing windows. Auto-switch on low quota + token/cost tracker across VS Code, Antigravity IDE, AG App &amp; agy CLI."
   />
   <meta name="author" content="pnam1609" />
   <meta name="theme-color" content="#16171b" media="(prefers-color-scheme: dark)" />
@@ -21,16 +21,16 @@
   <meta property="og:title" content="pnam1609 — Developer Tools &amp; VS Code Extensions" />
   <meta
     property="og:description"
-    content="Creator of AG Account Switcher — zero-interrupt multi-account switcher, proactive auto-switch, and Activity &amp; Cost Explorer for VS Code &amp; Antigravity IDE."
+    content="Switch Antigravity accounts mid-chat without breaking active AI threads or closing windows. Auto-switch on low quota + token/cost tracker across VS Code, Antigravity IDE, AG App &amp; agy CLI."
   />
-  <meta property="og:image" content="https://pnam1609.dev/assets/og-preview.png" />
+  <meta property="og:image" content="https://pnam1609.dev/assets/og-preview-v2.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="pnam1609 — Developer Tools &amp; VS Code Extensions" />
   <meta
     name="twitter:description"
-    content="Lightweight, privacy-first open-source developer tools and VS Code extensions powered by native Rust sidecars."
+    content="Switch Antigravity accounts mid-chat without breaking active AI threads or closing windows. Built with native Rust sidecars, zero telemetry &amp; MIT open source."
   />
-  <meta name="twitter:image" content="https://pnam1609.dev/assets/og-preview.png" />
+  <meta name="twitter:image" content="https://pnam1609.dev/assets/og-preview-v2.png" />
 
   <!-- Product Typography (Inter + JetBrains Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -57,7 +57,7 @@
       <nav class="nav-right" aria-label="Primary navigation">
         <ul class="nav-links">
           <li><a href="#extensions">Extensions</a></li>
-          <li><a href="#features">Features</a></li>
+          <li><a href="#demo">Demo</a></li>
           <li><a href="#security">Security</a></li>
           <li>
             <a
@@ -173,7 +173,7 @@
     <section id="extensions" class="section-block" aria-labelledby="featured-heading">
       <div class="section-label-row">
         <span class="section-eyebrow">FEATURED EXTENSION</span>
-        <span class="section-meta-mono">pnam1609.ag-account-switcher · v1.0.0</span>
+        <span class="section-meta-mono">pnam1609.ag-account-switcher · v1.0.1</span>
       </div>
 
       <article id="features" class="featured-card">
@@ -189,20 +189,21 @@
             />
             <div class="ext-title-col">
               <h2 id="featured-heading" class="ext-title">AG Account Switcher</h2>
-              <p class="ext-tagline">Auto-Switch for Antigravity · VS Code &amp; AG IDE</p>
+              <p class="ext-tagline">VS Code · Antigravity IDE · AG App · agy CLI</p>
             </div>
           </div>
 
           <div class="meta-pills" aria-label="Extension highlights">
-            <span class="mono-pill pill-green">v1.0.0</span>
+            <span class="mono-pill pill-green">v1.0.1</span>
             <span class="mono-pill pill-blue">MIT License</span>
             <span class="mono-pill pill-purple">Rust Sidecar</span>
             <span class="mono-pill">0 Telemetry</span>
           </div>
 
           <p class="ext-description">
-            Switch accounts across open VS Code &amp; Antigravity IDE windows without closing
-            editors, interrupting terminals, or dropping in-progress AI chat turns.
+            Switch Antigravity accounts mid-conversation without closing windows, killing terminals,
+            or breaking active AI chats — across VS Code, Antigravity IDE, Antigravity Desktop
+            (<code>AG App</code>), and <code>agy</code> CLI.
           </p>
 
           <ul class="cap-list">
@@ -216,10 +217,10 @@
                 </svg>
               </span>
               <div class="cap-copy">
-                <h3 class="cap-title">Per-Window Adaptive Switch</h3>
+                <h3 class="cap-title">Zero-Interrupt Active-Chat Auto-Resume</h3>
                 <p class="cap-desc">
                   Idle windows switch silently in &lt; 300ms (0 restarts); active AI threads
-                  hot-reconnect in 1–2s and auto-resume.
+                  hot-reconnect in 1–2s and auto-resume right where they left off.
                 </p>
               </div>
             </li>
@@ -233,10 +234,10 @@
                 </svg>
               </span>
               <div class="cap-copy">
-                <h3 class="cap-title">Proactive Auto-Switch + WSL Parity</h3>
+                <h3 class="cap-title">IDE, AG App, agy CLI &amp; WSL2 Auto-Switch</h3>
                 <p class="cap-desc">
-                  Rotates automatically on low 5h quota with fail-closed agy CLI guard and atomic
-                  Host/WSL credential sync.
+                  Rotates automatically on low 5h quota across IDE, Desktop (AG App), shared-server
+                  agy CLI, and WSL2 — failing closed only on unmanaged standalone sessions.
                 </p>
               </div>
             </li>
@@ -250,7 +251,7 @@
                 </svg>
               </span>
               <div class="cap-copy">
-                <h3 class="cap-title">HKDF-AEAD Vault &amp; 1-Click Copy Token</h3>
+                <h3 class="cap-title">HKDF-AEAD Vault &amp; OS Keyring</h3>
                 <p class="cap-desc">
                   AES-256-GCM + OS Keyring isolation with zero secrets in argv, logs, IPC envelopes,
                   or webviews.
@@ -379,11 +380,10 @@
                   <div class="ui-hero-id">
                     <span class="ui-dot-green" aria-hidden="true"></span>
                     <span class="ui-email">alice@studio.dev</span>
-                    <span class="ui-tier ui-tier-ultra">Ultra</span>
                   </div>
                   <div class="ui-hero-right">
-                    <span class="ui-credits">500 credits</span>
-                    <span class="ui-key-box" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m20 4-9 9m4.5-4.5 2.5 2.5"/></svg></span>
+                    <span class="ui-tier ui-tier-ultra">Ultra</span>
+                    <span class="ui-key-box" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>
                   </div>
                 </div>
 
@@ -433,8 +433,8 @@
                   </div>
                   <div class="ui-standby-right">
                     <span class="ui-tier ui-tier-pro">Pro</span>
-                    <span class="ui-key-box" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m20 4-9 9m4.5-4.5 2.5 2.5"/></svg></span>
                     <span class="ui-key-box" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 3l4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></svg></span>
+                    <span class="ui-key-box" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>
                   </div>
                 </div>
                 <div class="ui-pool-group compact">
@@ -478,8 +478,8 @@
                   </div>
                   <div class="ui-standby-right">
                     <span class="ui-tier ui-tier-plus">Plus</span>
-                    <span class="ui-key-box" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m20 4-9 9m4.5-4.5 2.5 2.5"/></svg></span>
                     <span class="ui-key-box" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 3l4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></svg></span>
+                    <span class="ui-key-box" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>
                   </div>
                 </div>
                 <div class="ui-meter-row">
@@ -499,6 +499,7 @@
                   <div class="ui-standby-right">
                     <span class="ui-tier ui-tier-free">Free</span>
                     <span class="ui-verify-pill">Verify</span>
+                    <span class="ui-key-box" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>
                   </div>
                 </div>
                 <div class="ui-err-note">Session expired · Re-authentication required</div>
@@ -596,6 +597,83 @@
           </div>
         </div>
       </article>
+    </section>
+
+    <!-- Section 02.5: Live Demo & Comparison -->
+    <section id="demo" class="section-block" aria-labelledby="demo-heading">
+      <div class="section-label-row">
+        <span class="section-eyebrow">LIVE DEMO &amp; COMPARISON</span>
+        <span class="section-meta-mono">Recorded in Antigravity IDE · 0 window closes</span>
+      </div>
+
+      <h2 id="demo-heading" class="section-title">
+        Switch mid-conversation without breaking your flow.
+      </h2>
+
+      <div class="demo-card">
+        <div class="demo-frame">
+          <img
+            class="demo-gif"
+            src="./assets/demo-zero-interrupt-switch.gif"
+            alt="AG Account Switcher — Zero-Interrupt Mid-Chat Switch and Active-Thread Auto-Resume Demo"
+            width="1916"
+            height="1032"
+            loading="lazy"
+          />
+        </div>
+        <div class="demo-steps" aria-label="Demo walkthrough steps">
+          <span class="demo-step"><span class="demo-step-num">1</span>Active AI chat + live terminal</span>
+          <span class="demo-step"><span class="demo-step-num">2</span>Click ⇄ to switch in-place</span>
+          <span class="demo-step"><span class="demo-step-num">3</span>Hub reconnects (0 window closes)</span>
+          <span class="demo-step"><span class="demo-step-num">4</span>Active thread auto-resumes</span>
+        </div>
+      </div>
+
+      <div class="compare-card">
+        <div class="table-scroll">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Scenario</th>
+                <th scope="col">Typical Switchers</th>
+                <th scope="col" class="is-highlight">AG Account Switcher</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Switching during an active AI chat</th>
+                <td>Aborts the running thread or forces a reload</td>
+                <td class="is-highlight"><strong>Hot-reconnects in 1–2s and auto-resumes the active turn</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">Open editor windows, terminals &amp; debuggers</th>
+                <td>Closes or restarts editor windows</td>
+                <td class="is-highlight"><strong>Zero window closes</strong> — terminals, tasks &amp; debug sessions stay untouched</td>
+              </tr>
+              <tr>
+                <th scope="row">Switching while IDE is idle</th>
+                <td>Restarts the extension or language server</td>
+                <td class="is-highlight"><strong>Instant in-place switch (<code>&lt; 300ms</code>, 0 restarts)</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">Desktop (<code>AG App</code>), <code>agy</code> CLI &amp; WSL2</th>
+                <td>IDE-only or requires manual restarts</td>
+                <td class="is-highlight"><strong>Zero-interrupt sync + auto-resume</strong> across IDE, Desktop, CLI &amp; WSL2</td>
+              </tr>
+              <tr>
+                <th scope="row">Stopped apps</th>
+                <td>May unexpectedly launch closed apps</td>
+                <td class="is-highlight"><strong>Silent credential update</strong> — stopped apps stay closed</td>
+              </tr>
+              <tr>
+                <th scope="row">Token storage &amp; footprint</th>
+                <td>Plaintext JSON or background daemon</td>
+                <td class="is-highlight"><strong>HKDF + AES-256-GCM local vault + OS Keyring</strong>, <code>0 MB</code> idle Rust core</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <!-- Section 03: Security & Transparency -->
