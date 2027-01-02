@@ -52,4 +52,78 @@
       });
     });
   });
+
+  // Sync latest AG Account Switcher version from GitHub Releases (10m session cache + static fallback)
+  var RELEASE_API = 'https://api.github.com/repos/pnam1609/ag-account-switcher/releases/latest';
+  var RELEASE_CACHE_KEY = 'pnam1609-ag-release-v1';
+  var RELEASE_CACHE_TTL_MS = 10 * 60 * 1000;
+  var RELEASE_TAG_RE = /^v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
+  var RELEASE_URL_PREFIX = 'https://github.com/pnam1609/ag-account-switcher/releases/tag/';
+  var versionNodes = document.querySelectorAll('[data-ag-version]');
+  var releaseLinks = document.querySelectorAll('[data-ag-release-link]');
+
+  function applyRelease(tag, url) {
+    if (typeof tag !== 'string' || !RELEASE_TAG_RE.test(tag)) return;
+    versionNodes.forEach(function (node) {
+      node.textContent = tag;
+    });
+    if (typeof url === 'string' && url.indexOf(RELEASE_URL_PREFIX) === 0) {
+      releaseLinks.forEach(function (link) {
+        link.setAttribute('href', url);
+      });
+    }
+  }
+
+  function syncLatestRelease() {
+    if (!versionNodes.length || typeof fetch !== 'function') return;
+    try {
+      var raw = sessionStorage.getItem(RELEASE_CACHE_KEY);
+      if (raw) {
+        var cached = JSON.parse(raw);
+        if (
+          cached &&
+          typeof cached.ts === 'number' &&
+          Date.now() - cached.ts < RELEASE_CACHE_TTL_MS &&
+          typeof cached.tag === 'string' &&
+          RELEASE_TAG_RE.test(cached.tag)
+        ) {
+          applyRelease(cached.tag, cached.url);
+          return;
+        }
+      }
+    } catch (e) {
+      // Ignore storage access or parse errors
+    }
+
+    fetch(RELEASE_API, {
+      headers: { Accept: 'application/vnd.github+json' },
+    })
+      .then(function (res) {
+        if (!res.ok) return null;
+        return res.json();
+      })
+      .then(function (data) {
+        if (!data || typeof data.tag_name !== 'string' || !RELEASE_TAG_RE.test(data.tag_name)) {
+          return;
+        }
+        var safeUrl =
+          typeof data.html_url === 'string' && data.html_url.indexOf(RELEASE_URL_PREFIX) === 0
+            ? data.html_url
+            : '';
+        applyRelease(data.tag_name, safeUrl);
+        try {
+          sessionStorage.setItem(
+            RELEASE_CACHE_KEY,
+            JSON.stringify({ tag: data.tag_name, url: safeUrl, ts: Date.now() }),
+          );
+        } catch (e) {
+          // Ignore storage quota errors
+        }
+      })
+      .catch(function () {
+        // Keep static HTML fallback silently on offline / rate-limit errors
+      });
+  }
+
+  syncLatestRelease();
 })();
